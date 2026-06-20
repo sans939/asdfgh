@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的起始页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #eee;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        /* 时钟 */
+        .time-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        #clock {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            color: #e94560;
+        }
+        #date {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-top: 0.5rem;
+        }
+
+        /* 搜索栏 */
+        .search-section {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        #search-input {
+            flex: 1 1 300px;
+            padding: 0.8rem 1.2rem;
+            font-size: 1rem;
+            border: 2px solid #0f3460;
+            border-radius: 30px;
+            background: #16213e;
+            color: white;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        #search-input:focus {
+            border-color: #e94560;
+        }
+        .search-engines {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .engine-btn {
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: 30px;
+            background: #0f3460;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+        .engine-btn.active {
+            background: #e94560;
+            color: white;
+        }
+
+        /* 卡片区域 */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #e94560;
+            font-weight: 500;
+        }
+
+        /* 快捷链接 */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.8rem;
+        }
+        .link-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #ccc;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+        }
+        .link-item:hover {
+            background: #e94560;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .link-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* 待办 */
+        .todo-input-area {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        #todo-input {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: #16213e;
+            color: white;
+            outline: none;
+        }
+        #add-todo {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 12px;
+            background: #e94560;
+            color: white;
+            cursor: pointer;
+        }
+        .todo-list {
+            list-style: none;
+        }
+        .todo-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .todo-list li.completed span {
+            text-decoration: line-through;
+            color: #666;
+        }
+        .todo-list input[type="checkbox"] {
+            accent-color: #e94560;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+        .delete-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #e94560;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 时钟 -->
+        <div class="time-section">
+            <div id="clock">00:00:00</div>
+            <div id="date"></div>
+        </div>
+
+        <!-- 搜索栏 -->
+        <div class="search-section">
+            <input type="text" id="search-input" placeholder="搜索点什么..." onkeydown="if(event.key==='Enter') search()">
+            <div class="search-engines">
+                <button class="engine-btn active" data-engine="baidu">百度</button>
+                <button class="engine-btn" data-engine="google">Google</button>
+                <button class="engine-btn" data-engine="bing">Bing</button>
+                <button class="engine-btn" data-engine="github">GitHub</button>
+            </div>
+        </div>
+
+        <!-- 快捷链接 -->
+        <div class="card">
+            <h2>📌 常用链接</h2>
+            <div class="links-grid" id="links-container">
+                <!-- 在这里添加你的链接 -->
+            </div>
+        </div>
+
+        <!-- 待办事项 -->
+        <div class="card">
+            <h2>📝 待办事项</h2>
+            <div class="todo-input-area">
+                <input type="text" id="todo-input" placeholder="添加新任务..." onkeydown="if(event.key==='Enter') addTodo()">
+                <button id="add-todo" onclick="addTodo()">添加</button>
+            </div>
+            <ul class="todo-list" id="todo-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        // 时钟
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('zh-CN', { hour12: false });
+            document.getElementById('date').textContent = now.toLocaleDateString('zh-CN', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 搜索引擎切换
+        let currentEngine = 'baidu';
+        document.querySelectorAll('.engine-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelector('.engine-btn.active').classList.remove('active');
+                this.classList.add('active');
+                currentEngine = this.dataset.engine;
+            });
+        });
+
+        function search() {
+            const query = document.getElementById('search-input').value.trim();
+            if (!query) return;
+            const engines = {
+                baidu: 'https://www.baidu.com/s?wd=',
+                google: 'https://www.google.com/search?q=',
+                bing: 'https://www.bing.com/search?q=',
+                github: 'https://github.com/search?q='
+            };
+            window.open(engines[currentEngine] + encodeURIComponent(query), '_blank');
+        }
+
+        // 快捷链接（你可以修改这里）
+        const defaultLinks = [
+            { name: 'GitHub', url: 'https://github.com', icon: '🐙' },
+            { name: 'B站', url: 'https://www.bilibili.com', icon: '📺' },
+            { name: 'CSDN', url: 'https://www.csdn.net', icon: '📘' },
+            { name: 'LeetCode', url: 'https://leetcode.cn', icon: '💻' },
+            { name: '知乎', url: 'https://www.zhihu.com', icon: '💡' },
+            { name: 'Steam', url: 'https://store.steampowered.com', icon: '🎮' },
+        ];
+
+        const linksContainer = document.getElementById('links-container');
+        defaultLinks.forEach(link => {
+            const a = document.createElement('a');
+            a.className = 'link-item';
+            a.href = link.url;
+            a.target = '_blank';
+            a.innerHTML = `<span class="link-icon">${link.icon}</span>${link.name}`;
+            linksContainer.appendChild(a);
+        });
+
+        // 待办事项（保存在 localStorage）
+        let todos = JSON.parse(localStorage.getItem('dashboard_todos') || '[]');
+        const todoList = document.getElementById('todo-list');
+
+        function saveTodos() {
+            localStorage.setItem('dashboard_todos', JSON.stringify(todos));
+        }
+
+        function renderTodos() {
+            todoList.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                if (todo.completed) li.className = 'completed';
+                li.innerHTML = `
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo(${index})">
+                    <span>${todo.text}</span>
+                    <button class="delete-btn" onclick="deleteTodo(${index})">×</button>
+                `;
+                todoList.appendChild(li);
+            });
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todo-input');
+            const text = input.value.trim();
+            if (!text) return;
+            todos.push({ text, completed: false });
+            input.value = '';
+            saveTodos();
+            renderTodos();
+        }
+
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            saveTodos();
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            saveTodos();
+            renderTodos();
+        }
+
+        renderTodos();
+    </script>
+</body>
+</html>
