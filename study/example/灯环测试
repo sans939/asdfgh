@@ -1,0 +1,48 @@
+#include <Arduino.h>
+#include <Adafruit_NeoPixel.h>
+
+// 你的黄线接在哪个引脚，这里就写几（我们默认接 GPIO 5）
+#define LED_PIN     5
+// 灯环上的灯珠数量（数一下你的环，一般照片里是12个或16个，这里写12）
+#define LED_COUNT   12
+
+// 声明灯环对象
+Adafruit_NeoPixel strip(LED_COUNT, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup() {
+  // 初始化灯环
+  strip.begin();
+  // 设置亮度（0-255），测试时先调低点，防止供电不足重启
+  strip.setBrightness(30); 
+  // 先把所有灯关掉
+  strip.clear();
+  strip.show();
+}
+
+void loop() {
+  // 1. 全部亮红色
+  for(int i = 0; i < strip.numPixels(); i++) {
+    strip.setPixelColor(i, strip.Color(255, 0, 0)); // 红, 绿, 蓝
+  }
+  strip.show();
+  delay(1000);
+
+  // 2. 全部亮绿色
+  for(int i = 0; i < strip.numPixels(); i++) {
+    strip.setPixelColor(i, strip.Color(0, 255, 0));
+  }
+  strip.show();
+  delay(1000);
+
+  // 3. 全部亮蓝色
+  for(int i = 0; i < strip.numPixels(); i++) {
+    strip.setPixelColor(i, strip.Color(0, 0, 255));
+  }
+  strip.show();
+  delay(1000);
+
+  // 4. 全部熄灭
+  strip.clear();
+  strip.show();
+  delay(1000);
+}
