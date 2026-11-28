@@ -11,8 +11,7 @@ ESP32-S3 灯环网页控制器：手机浏览器打开板子的 IP，就能切�
 
 ## 目录
 - `esp32-led-web-ctrl/` 固件工程（PlatformIO）
-- `esp32-led-web-ctrl/example/` 最早两次尝试：先只点亮一颗灯，
-  再做第一个能返回页面的服务端
+- `esp32-led-web-ctrl/example/` 测试以及其他
 
 ## 怎么跑
 1. 装 VS Code + PlatformIO
