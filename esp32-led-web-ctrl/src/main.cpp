@@ -9,8 +9,8 @@
 
 Adafruit_AHTX0 aht;
 
-const char* id = "SANS 2848";
-const char* password = "sans2848";
+const char* id = "your id";
+const char* password = "your password";
 
 Adafruit_NeoPixel deng(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
 WebServer Server(80);
