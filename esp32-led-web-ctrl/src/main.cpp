@@ -84,7 +84,7 @@ void setup() {
     
     sensors_event_t h,temp;
     aht.getEvent(&h,&temp);
-
+/*
     if(temp.temperature>=27){
       deng.fill(deng.Color(255,0,0));
       deng.show();
@@ -93,7 +93,7 @@ void setup() {
       deng.fill(deng.Color(0,255,0));
       deng.show();
     }
-
+     计划加入的温度识别功能*/
     Server.send(200, "text/html", html_page);
   });
 
