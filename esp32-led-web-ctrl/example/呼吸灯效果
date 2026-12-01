@@ -1,0 +1,30 @@
+#include <Adafruit_NeoPixel.h>
+#include <Arduino.h>
+
+#define LED_PIN 5
+#define NUM_LEDS 12
+
+Adafruit_NeoPixel deng(NUM_LEDS, LED_PIN, NEO_GRB + NEO_KHZ800);
+
+void setup(){
+    deng.begin();
+    deng.setBrightness(50);
+
+    
+}
+void loop(){
+    for (int led=0; led<12;led++){
+        deng.setPixelColor(led,deng.Color(0,255,0));
+        for (int i=1,bright=200;i<=5;i++){
+            int i1=(led-i+12)%12;
+            deng.setPixelColor(i1,deng.Color(0,bright,0));
+            if(bright>=50){
+              bright-=50;
+            }
+            
+        }
+         delay(200);
+        deng.show();
+    }
+  }
+    
